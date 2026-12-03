@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>GymDesk · Signing in</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Roboto, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f3f6fc; color: #0f172a; text-align: center; }
+      .box { padding: 32px 28px; max-width: 340px; }
+      .logo { width: 64px; height: 64px; border-radius: 18px; background: #2563eb; display: grid; place-items: center; margin: 0 auto 20px; color: #fff; font-size: 30px; font-weight: 700; }
+      h1 { font-size: 20px; margin: 0 0 8px; }
+      p { color: #64748b; font-size: 15px; line-height: 1.5; margin: 0 0 24px; }
+      a.btn { display: block; background: #2563eb; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 15px 20px; border-radius: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <div class="logo">G</div>
+      <h1 id="t">Signed in</h1>
+      <p id="m">Returning to the GymDesk app…</p>
+      <a class="btn" id="go" href="#">Open GymDesk</a>
+    </div>
+    <script>
+      // Google sends the sign-in result here (in the # part, never to a server). Hand it to the Android app.
+      (function () {
+        var frag = location.hash.slice(1);
+        var p = new URLSearchParams(frag);
+        var go = document.getElementById('go');
+        if (!frag || !/^android\./.test(p.get('state') || '')) {
+          document.getElementById('t').textContent = 'GymDesk';
+          document.getElementById('m').textContent = 'Open the GymDesk app to continue.';
+          go.href = './';
+          return;
+        }
+        if (p.get('error')) document.getElementById('t').textContent = 'Sign-in not completed';
+        var target = 'intent://auth#Intent;scheme=gymdesk;package=com.gymdesk.mobile;S.f=' + encodeURIComponent(frag) + ';end';
+        go.href = target;
+        history.replaceState(null, '', location.pathname); // don't leave the token in history
+        setTimeout(function () { location.href = target; }, 50);
+      })();
+    </script>
+  </body>
+</html>
