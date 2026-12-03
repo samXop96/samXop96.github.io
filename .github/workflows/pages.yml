@@ -1,4 +1,7 @@
-# Publishes the GymDesk website + phone app (the GymDesk-Website-samxop96 folder) to https://samxop96.github.io
+# Publishes the GymDesk website + phone app to https://samxop96.github.io
+# Website: GymDesk-Website-samxop96/   Phone app: GymDesk-Website-samxop96/app/
+# Phone app updates can be uploaded as the folder GymDesk-Phone-App-Update (inside app/ or next to it):
+# its files replace the ones in app/ when the site is published.
 name: Publish website
 on:
   push:
@@ -19,9 +22,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r GymDesk-Website-samxop96/. _site/
+          for upd in _site/app/GymDesk-Phone-App-Update GymDesk-Phone-App-Update _site/GymDesk-Phone-App-Update; do
+            if [ -d "$upd" ]; then
+              cp -f "$upd"/* _site/app/
+              echo "Phone app updated from $upd"
+            fi
+          done
+          rm -rf _site/app/GymDesk-Phone-App-Update _site/GymDesk-Phone-App-Update
+          ls -la _site _site/app
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: GymDesk-Website-samxop96
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
