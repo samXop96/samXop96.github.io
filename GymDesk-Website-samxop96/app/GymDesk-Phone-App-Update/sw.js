@@ -1,6 +1,6 @@
 // Keeps the app shell available offline. Google and Drive requests are never cached here.
-const CACHE = 'gymdesk-m-mx7f4oi7';
-const ASSETS = ["./","./index-BH7FWlJm.css","./index-D1ctbJam.js","./index.html","./sql-wasm.wasm","./manifest.webmanifest","./icon-192.png"];
+const CACHE = 'gymdesk-m-mx8ktpv1';
+const ASSETS = ["./","./index-C24BQF6j.css","./index-is1VjUGZ.js","./index.html","./sql-wasm.wasm","./manifest.webmanifest","./icon-192.png"];
 self.addEventListener('install', (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).catch(() => undefined));
